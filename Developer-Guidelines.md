@@ -1,6 +1,4 @@
-# Developer Guidelines
-
-## Performing a release
+# Performing a release
 
 For details see [soi-toolkit v1 Release Handling](https://code.google.com/p/soi-toolkit/wiki/DG_ReleaseHandling).
 
