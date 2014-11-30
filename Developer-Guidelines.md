@@ -6,7 +6,7 @@ For details see [soi-toolkit v1 Release Handling](https://code.google.com/p/soi-
 * Merge develop to master... (using release branch in between?)
 * Manually update the soi-toolkit version to the release version in the following files:
  * Constant `SOITOOLKIT_VERSION` in `tools/soitoolkit-generator/soitoolkit-generator/src/main/java/org/soitoolkit/tools/generator/model/impl/DefaultModelImpl.java`
- * `commons/poms/default-parent/pom.xml"` --> `"/ns:project/ns:properties/ns:soitoolkit.version"`
+ * `commons/poms/default-parent/pom.xml` --> `/ns:project/ns:properties/ns:soitoolkit.version`
 * Make sure that the default Mule version for the Maven-generator plugin is up tp date in 
  * `tools/soitoolkit-generator/soitoolkit-generator-maven-plugin/src/main/java/org/soitoolkit/tools/generator/maven/GenIntegrationComponentMojo.java`
 * `mvn clean test`
@@ -56,8 +56,8 @@ If something is wrong you can fix it on the release-tag in git and perform av re
 * Checkout develop
 * Prepare for the next release
 * Manually update the soi-toolkit version to the snapshot of the next version in the following files, e.g. 0.6.1-SNAPSHOT
- * Constant SOITOOLKIT_VERSION in tools/soitoolkit-generator/soitoolkit-generator/src/main/java/org/soitoolkit/tools/generator/model/impl/DefaultModelImpl.java
- * commons/poms/default-parent/pom.xml" --> "/ns:project/ns:properties/ns:soitoolkit.version"
+ * Constant `SOITOOLKIT_VERSION` in `tools/soitoolkit-generator/soitoolkit-generator/src/main/java/org/soitoolkit/tools/generator/model/impl/DefaultModelImpl.java`
+ * `commons/poms/default-parent/pom.xml` --> `/ns:project/ns:properties/ns:soitoolkit.version`
 * Build: `mvn clean install`
 * Commit to develop: `git commit -m "Start work on version n.n.n"`
 * Push master and develop branch to origin
