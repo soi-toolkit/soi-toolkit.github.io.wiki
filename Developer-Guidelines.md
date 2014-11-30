@@ -55,7 +55,7 @@ If something is wrong you can fix it on the release-tag in git and perform av re
 * Delete release branch if used
 * Checkout develop
 * Prepare for the next release
-* Manually update the soi-toolkit version to the snapshot of the next version in the following files, e.g. 0.6.1-SNAPSHOT
+* Manually update the soi-toolkit version to the snapshot of the next version in the following files, e.g. `0.6.1-SNAPSHOT`:
  * Constant `SOITOOLKIT_VERSION` in `tools/soitoolkit-generator/soitoolkit-generator/src/main/java/org/soitoolkit/tools/generator/model/impl/DefaultModelImpl.java`
  * `commons/poms/default-parent/pom.xml` --> `/ns:project/ns:properties/ns:soitoolkit.version`
 * Build: `mvn clean install`
