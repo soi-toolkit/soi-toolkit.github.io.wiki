@@ -24,20 +24,26 @@ For details see [soi-toolkit v1 Release Handling](https://code.google.com/p/soi-
 * Validate
  Perform the following steps:
  * Validate against the staging repo https://oss.sonatype.org/content/repositories/staging/org/soitoolkit/
- * Activate the maven profile soi-toolkit-sonatype in the maven settings.xml - file:
+ * Activate the maven profile soi-toolkit-sonatype in the maven `settings.xml` - file:
+
+Code:
 
     <activeProfiles>
       <activeProfile>soi-toolkit-sonatype</activeProfile>
     </activeProfiles>
 
   * Remove org.soitoolkit from the local maven repository (to ensure that the artifacts are downloaded as expected from the Sonatypes staging repository)
+
   * If errors then you can after correcting the error either redeploy just one artefact or Click on the Drop button and redeploy all artefacts...
+
 If something is wrong you can fix it on the release-tag in git and perform av redeploy to the staging repo from the tag-folder using:
+
 
     mvn deploy -Psonatype-oss-release
     mvn deploy -f commons/poms/mule-dependencies/mule-3.2.0-dependencies/pom.xml -Psonatype-oss-release
 
-*NOTE:* Don't forget to merge the relevant changes to developer as well...
+
+**NOTE:** Don't forget to merge the relevant changes to developer as well...
 * Deploy
  Perform the following steps:
  * Manually deploy the eclipse plugin as described below
