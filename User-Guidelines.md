@@ -36,4 +36,4 @@ The shorter command-form requires that you have specified the following Plugin G
     $ mvn install
     $ mvn studio:studio
     
-Enjoy!    
+Import the project in Anypoint Studio and Enjoy!    
