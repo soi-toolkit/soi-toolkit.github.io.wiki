@@ -29,12 +29,11 @@ The shorter command-form requires that you have specified the following Plugin G
 
 
 ### Sample usage
-
-
-    $ mvn org.soitoolkit.tools.generator:soitoolkit-generator-maven-plugin:2.0.0-M2-SNAPSHOT:genICV2
-    $ cd sample1
-    $ mvn org.soitoolkit.tools.generator:soitoolkit-generator-maven-plugin:2.0.0-M2-SNAPSHOT:genServiceV2
-    $ mvn org.soitoolkit.tools.generator:soitoolkit-generator-maven-plugin:2.0.0-M2-SNAPSHOT:genServiceV2 -Dservice=oneway1 -DmessageExchangePattern=One-Way -DinboundTransport=JMS -DoutboundTransport=JMS
+    $ mvn soitoolkit-generator:genICV2 -DartifactId=ic1 -DgroupId=org.myorg.ic1
+    $ cd ic1
+    $ mvn soitoolkit-generator:genServiceV2 -Dservice=reqResp1 -DmessageExchangePattern=Request/Response -DinboundTransport=SOAPHTTP -DoutboundTransport=RESTHTTP
+    $ mvn soitoolkit-generator:genServiceV2 -Dservice=oneway1 -DmessageExchangePattern=One-Way -DinboundTransport=JMS -DoutboundTransport=JMS
     $ mvn install
+    $ mvn studio:studio
     
 Enjoy!    
