@@ -36,4 +36,13 @@ The shorter command-form requires that you have specified the following Plugin G
     $ mvn install
     $ mvn studio:studio
     
-Import the project in Anypoint Studio and Enjoy!    
+Import the project in Anypoint Studio and Enjoy!   
+
+### More information
+
+...is coming, but for now please look at the docs for the deprecated V1 generators:
+
+* https://code.google.com/p/soi-toolkit/wiki/UG_UsingGenerator_genService
+* https://code.google.com/p/soi-toolkit/wiki/UG_UsingGenerator_genIC 
+
+The syntax for the V2 generators are very similar, basically just add V2 as a suffix on the generator name and you are good to go!
