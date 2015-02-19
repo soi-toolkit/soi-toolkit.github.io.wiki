@@ -21,7 +21,7 @@ Make sure that the default Mule version for the Maven-generator plugin is up tp 
 
 #### Release IT
 * `mvn clean test`
-* `git commit -m "Commit for releasing v0.4.0"`
+* `git commit -a -m "Commit for releasing v0.4.0"`
 * `mvn release:clean release:prepare -DdryRun=true`
 * `mvn release:clean release:prepare`
 * `mvn release:perform`
