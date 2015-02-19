@@ -88,7 +88,7 @@ To the release version, e.g. from `2.0.0-M4` to `2.0.0-M5-SNAPSHOT`, in the foll
     mvn clean install
 
 #### Commit to develop
-    git commit -m "Start work on version n.n.n"
+    git commit -a -m "Start work on version n.n.n"
 
 #### Push master and develop branch + new tag to origin
     git push...
