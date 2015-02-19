@@ -56,7 +56,8 @@ If something is wrong you can fix it on the release-tag in git and perform av re
     mvn deploy -Psonatype-oss-release
     ...
     mvn deploy -f commons/poms/mule-dependencies/mule-3.2.0-dependencies/pom.xml -Psonatype-oss-release
-
+    ...
+    git checkout master
 
 **NOTE:** Don't forget to merge the relevant changes to developer as well...
 * Deploy
