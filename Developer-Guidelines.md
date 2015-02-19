@@ -91,4 +91,4 @@ To the release version, e.g. from `2.0.0-M4` to `2.0.0-M5-SNAPSHOT`, in the foll
     git commit -a -m "Start work on version n.n.n"
 
 #### Push master and develop branch + new tag to origin
-    git push...
+    git push --tags origin develop:develop master:master 
