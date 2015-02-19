@@ -2,6 +2,8 @@
 
 For details see [soi-toolkit v1 Release Handling](https://code.google.com/p/soi-toolkit/wiki/DG_ReleaseHandling).
 
+## Prepare
+
 #### Switch to the `master` branch
     git checkout master
 
@@ -19,7 +21,7 @@ To the release version, e.g. from `2.0.0-M4-SNAPSHOT` to `2.0.0-M4`, in the foll
 Make sure that the default Mule version for the Maven-generator plugin is up tp date in:
  * `tools/soitoolkit-generator/soitoolkit-generator-maven-plugin/src/main/java/org/soitoolkit/tools/generator/maven/GenIntegrationComponentMojo.java` and `GenIntegrationComponentV2Mojo.java`
 
-#### Release IT
+## Release IT
 * `mvn clean test`
 * `git commit -a -m "Commit for releasing v0.4.0"`
 * `mvn release:clean release:prepare -DdryRun=true`
@@ -64,13 +66,28 @@ If something is wrong you can fix it on the release-tag in git and perform av re
  * If ok go back to the Sonatype staging repository web-app, https://oss.sonatype.org
  Select the soi-toolkit release again and click on the Release button.
  Artifacts should now be synched with central repo on a hourly bases...
-* Merge back master to develop (or from the release branch?)
-* Delete release branch if used
-* Checkout develop
-* Prepare for the next release
-* Manually update the soi-toolkit version to the snapshot of the next version in the following files, e.g. `0.6.1-SNAPSHOT`:
+
+## Prepare for development of the next release
+
+#### Switch to the `develop` branch
+    git checkout develop
+
+#### Merge back master to develop 
+**TBD:** Using a release branch in between and then delete it?
+
+    git merge master
+
+#### Manually update the soi-toolkit version
+To the release version, e.g. from `2.0.0-M4` to `2.0.0-M5-SNAPSHOT`, in the following files:
+
  * Constant `SOITOOLKIT_VERSION` in `tools/soitoolkit-generator/soitoolkit-generator/src/main/java/org/soitoolkit/tools/generator/model/impl/DefaultModelImpl.java`
  * `commons/poms/default-parent/pom.xml` --> `/ns:project/ns:properties/ns:soitoolkit.version`
-* Build: `mvn clean install`
-* Commit to develop: `git commit -m "Start work on version n.n.n"`
-* Push master and develop branch to origin
+
+#### Build
+    mvn clean install
+
+#### Commit to develop
+    git commit -m "Start work on version n.n.n"`
+
+#### Push master and develop branch + new tag to origin
+    git push...
