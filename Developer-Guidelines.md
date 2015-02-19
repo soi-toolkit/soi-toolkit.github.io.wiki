@@ -15,7 +15,8 @@ To the release version, e.g. from `2.0.0-M4-SNAPSHOT` to `2.0.0-M4`, in the foll
  * Constant `SOITOOLKIT_VERSION` in `tools/soitoolkit-generator/soitoolkit-generator/src/main/java/org/soitoolkit/tools/generator/model/impl/DefaultModelImpl.java`
  * `commons/poms/default-parent/pom.xml` --> `/ns:project/ns:properties/ns:soitoolkit.version`
 
-#### Make sure that the default Mule version for the Maven-generator plugin is up tp date in 
+#### Verify correct default Mule ESB version
+Make sure that the default Mule version for the Maven-generator plugin is up tp date in:
  * `tools/soitoolkit-generator/soitoolkit-generator-maven-plugin/src/main/java/org/soitoolkit/tools/generator/maven/GenIntegrationComponentMojo.java` and `GenIntegrationComponentV2Mojo.java`
 
 #### Release IT
