@@ -5,6 +5,7 @@ For details see [soi-toolkit v1 Release Handling](https://code.google.com/p/soi-
 * Switch to the `master` branch
 
     git checkout master
+    sdfsdfs
 
 * Merge develop to master... (using release branch in between?)
 * Manually update the soi-toolkit version to the release version in the following files:
