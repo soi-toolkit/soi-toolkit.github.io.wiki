@@ -15,7 +15,6 @@ mvn test -PrunGeneratorTests \
   -Dtest=RequestResponseServiceV2GeneratorTest#testOneWayServicesInOneCommonIC \
   -Dtest=OneWayServiceV2GeneratorTest#testOneWayServicesInOneCommonIC \
   -Dtest=OneWayServiceGeneratorTest#testOneWayServicesInOneCommonIC \
-  -Dtest=OneWayRobustServiceGeneratorTest#testOneWayRobustServicesInOneCommonIC \
   -Dmule.version="3.4.0"
 ~~~
 
