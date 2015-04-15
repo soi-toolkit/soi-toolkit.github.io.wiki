@@ -11,11 +11,14 @@ Instead it's better to run one significant test for each mule flow generator. To
 
 ~~~
 cd .../soi-toolkit-mule/tools/soitoolkit-generator/soitoolkit-generator
-mvn test -PrunGeneratorTests \
-  -Dtest=OneWayServiceGeneratorTest#testOneWayServicesInOneCommonIC \
-  -Dtest=OneWayServiceV2GeneratorTest#testOneWayServicesInOneCommonIC \
-  -Dtest=RequestResponseServiceV2GeneratorTest#testRequestResponseServicesInOneCommonIC \
-  -Dmule.version="3.4.0"
+mvn test -PrunGeneratorTests -Dtest=\
+OneWayServiceGeneratorTest#testOneWayServicesInOneCommonIC,\
+OneWayServiceV2GeneratorTest#testOneWayServicesInOneCommonIC,\
+RequestResponseServiceV2GeneratorTest#testRequestResponseServicesInOneCommonIC\
+-Dmule.version="3.4.0"
+
+
+mvn test -PrunGeneratorTests -Dtest=*GeneratorTest#test*InOneCommonIC -Dmule.version="3.4.0"
 ~~~
 
 # Performing a release
