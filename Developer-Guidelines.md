@@ -1,3 +1,24 @@
+# Executing generator tests
+
+Running all generator tests with the following command takes very long time and fails frequently due to some instability problem in some test. Not recommended unless you run a final check before release...
+
+~~~
+cd .../soi-toolkit-mule/tools/soitoolkit-generator/soitoolkit-generator
+mvn test -PrunGeneratorTests
+~~~
+
+Instead it's better to run one significant test for each mule flow generator. To be able to test one Mule version at the time you can also specify what Mule version test:
+
+~~~
+cd .../soi-toolkit-mule/tools/soitoolkit-generator/soitoolkit-generator
+mvn test -PrunGeneratorTests \
+  -Dtest=RequestResponseServiceV2GeneratorTest#testOneWayServicesInOneCommonIC \
+  -Dtest=OneWayServiceV2GeneratorTest#testOneWayServicesInOneCommonIC \
+  -Dtest=OneWayServiceGeneratorTest#testOneWayServicesInOneCommonIC \
+  -Dtest=OneWayRobustServiceGeneratorTest#testOneWayRobustServicesInOneCommonIC \
+  -Dmule.version="3.4.0"
+~~~
+
 # Performing a release
 
 For details see [soi-toolkit v1 Release Handling](https://code.google.com/p/soi-toolkit/wiki/DG_ReleaseHandling).
