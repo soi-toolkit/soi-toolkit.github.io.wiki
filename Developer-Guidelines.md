@@ -1,24 +1,63 @@
 # Executing generator tests
 
-Running all generator tests with the following command takes very long time and fails frequently due to some instability problem in some test. Not recommended unless you run a final check before release...
+Running all generator tests takes very long time and fails frequently due to instability problem in some test. Not recommended unless you run a final check before release...
+
+Command for running all tests on all supported versions of Mule:
 
 ~~~
-cd .../soi-toolkit-mule/tools/soitoolkit-generator/soitoolkit-generator
-mvn test -PrunGeneratorTests
+$ cd .../soi-toolkit-mule/tools/soitoolkit-generator/soitoolkit-generator
+$ mvn test -PrunGeneratorTests
 ~~~
 
-Instead it's better to run one significant test for each mule flow generator. To be able to test one Mule version at the time you can also specify what Mule version test:
+Instead it's better to run one significant test for each mule flow generator. To be able to test one Mule version at the time you can also specify what Mule version test. The three most important tests to run are:
+
+* OneWayServiceGeneratorTest.testOneWayServicesInOneCommonIC()
+* OneWayServiceV2GeneratorTest.testOneWayServicesInOneCommonIC()
+* RequestResponseServiceV2GeneratorTest.testRequestResponseServicesInOneCommonIC()
+
+They can be run for a specific Mule version with a command like:
 
 ~~~
-cd .../soi-toolkit-mule/tools/soitoolkit-generator/soitoolkit-generator
-mvn test -PrunGeneratorTests -Dtest=\
-OneWayServiceGeneratorTest#testOneWayServicesInOneCommonIC,\
-OneWayServiceV2GeneratorTest#testOneWayServicesInOneCommonIC,\
-RequestResponseServiceV2GeneratorTest#testRequestResponseServicesInOneCommonIC\
--Dmule.version="3.4.0"
+$ cd .../soi-toolkit-mule/tools/soitoolkit-generator/soitoolkit-generator
+$ mvn test -PrunGeneratorTests -Dtest=*GeneratorTest#test*InOneCommonIC -Dmule.version="3.4.0"
+~~~
 
+The tests takes around 15 minutes on a developer Mac and should result in test results that looks like:
 
-mvn test -PrunGeneratorTests -Dtest=*GeneratorTest#test*InOneCommonIC -Dmule.version="3.4.0"
+~~~
+$ cat target/surefire-reports/*.txt
+-------------------------------------------------------------------------------
+Test set: org.soitoolkit.tools.generator.IntegrationComponentGeneratorTest
+-------------------------------------------------------------------------------
+Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 sec - in org.soitoolkit.tools.generator.IntegrationComponentGeneratorTest
+-------------------------------------------------------------------------------
+Test set: org.soitoolkit.tools.generator.IntegrationComponentTeststubGeneratorTest
+-------------------------------------------------------------------------------
+Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 sec - in org.soitoolkit.tools.generator.IntegrationComponentTeststubGeneratorTest
+-------------------------------------------------------------------------------
+Test set: org.soitoolkit.tools.generator.IntegrationComponentV2GeneratorTest
+-------------------------------------------------------------------------------
+Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 sec - in org.soitoolkit.tools.generator.IntegrationComponentV2GeneratorTest
+-------------------------------------------------------------------------------
+Test set: org.soitoolkit.tools.generator.OneWayRobustServiceGeneratorTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.001 sec - in org.soitoolkit.tools.generator.OneWayRobustServiceGeneratorTest
+-------------------------------------------------------------------------------
+Test set: org.soitoolkit.tools.generator.OneWayServiceGeneratorTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 117.416 sec - in org.soitoolkit.tools.generator.OneWayServiceGeneratorTest
+-------------------------------------------------------------------------------
+Test set: org.soitoolkit.tools.generator.OneWayServiceV2GeneratorTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 486.88 sec - in org.soitoolkit.tools.generator.OneWayServiceV2GeneratorTest
+-------------------------------------------------------------------------------
+Test set: org.soitoolkit.tools.generator.RequestResponseServiceV2GeneratorTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 151.589 sec - in org.soitoolkit.tools.generator.RequestResponseServiceV2GeneratorTest
+-------------------------------------------------------------------------------
+Test set: org.soitoolkit.tools.generator.SchemaComponentGeneratorTest
+-------------------------------------------------------------------------------
+Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 sec - in org.soitoolkit.tools.generator.SchemaComponentGeneratorTest
 ~~~
 
 # Performing a release
