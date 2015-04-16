@@ -60,11 +60,40 @@ Test set: org.soitoolkit.tools.generator.SchemaComponentGeneratorTest
 Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 sec - in org.soitoolkit.tools.generator.SchemaComponentGeneratorTest
 ~~~
 
-## TODO
+## Handling failing tests
 
-1 Uppdatera surefire pluginen i den genererade koden
-1 tipsa om at kika efter target foldrar
-1 kör om de tester manuellt som falerat enligt log i target (txt-fil > 500 bytes) alt kör om heal det projektet
+If some tests fails you can go to the generated projects and look for an existing `target` folder (target folders are removed after a successful build to preserve disk space). Look into the `surefire-reports` folder for `txt`-files that have a size over 400 bytes, they typically contain output from a failing test. E.g.:
+
+![failing-gen-test](https://raw.githubusercontent.com/soi-toolkit/soi-toolkit.github.io/master/dev-guide/gen-tests/failing-gen-test.png)
+
+If you open the `txt`-file you can see that the test-method `testHttpToJmsOk()` in the test-class `HttpToJmsIntegrationTest` failed:
+
+~~~
+-------------------------------------------------------------------------------
+Test set: org.soitoolkit.tool.generator.onewaysav2mule350.httptojms.HttpToJmsIntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 7.066 sec <<< FAILURE! - in org.soitoolkit.tool.generator.onewaysav2mule350.httptojms.HttpToJmsIntegrationTest
+testHttpToJmsOk(org.soitoolkit.tool.generator.onewaysav2mule350.httptojms.HttpToJmsIntegrationTest)  Time elapsed: 6.161 sec  <<< FAILURE!
+java.lang.AssertionError: expected:<1> but was:<0>
+	at org.junit.Assert.fail(Assert.java:93)
+	at org.junit.Assert.failNotEquals(Assert.java:647)
+	at org.junit.Assert.assertEquals(Assert.java:128)
+	at org.junit.Assert.assertEquals(Assert.java:472)
+	at org.junit.Assert.assertEquals(Assert.java:456)
+	at org.soitoolkit.tool.generator.onewaysav2mule350.httptojms.HttpToJmsIntegrationTest.testHttpToJmsOk(HttpToJmsIntegrationTest.java:195)
+~~~
+
+After analysing the error, and if required performing some code changes, you can rerun the failing test-method:
+
+~~~
+$ mvn test -Dtest=HttpToJmsIntegrationTest#testHttpToJmsOk
+~~~
+
+If you need to run some specific generator-test after you corrected the error, you can do that with a command like:
+
+~~~
+$ mvn test -PrunGeneratorTests -Dtest=OneWayServiceV2GeneratorTest#testOneWayServicesInOneCommonIC  -Dmule.version="3.5.0"
+~~~
 
 # Performing a release
 
