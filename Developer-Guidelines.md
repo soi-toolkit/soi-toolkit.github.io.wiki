@@ -11,9 +11,9 @@ $ mvn test -PrunGeneratorTests
 
 Instead it's better to run one significant test for each mule flow generator. To be able to test one Mule version at the time you can also specify what Mule version test. The three most important tests to run are:
 
-* OneWayServiceGeneratorTest.testOneWayServicesInOneCommonIC()
-* OneWayServiceV2GeneratorTest.testOneWayServicesInOneCommonIC()
-* RequestResponseServiceV2GeneratorTest.testRequestResponseServicesInOneCommonIC()
+* `OneWayServiceGeneratorTest.testOneWayServicesInOneCommonIC()`
+* `OneWayServiceV2GeneratorTest.testOneWayServicesInOneCommonIC()`
+* `RequestResponseServiceV2GeneratorTest.testRequestResponseServicesInOneCommonIC()`
 
 They can be run for a specific Mule version with a command like:
 
