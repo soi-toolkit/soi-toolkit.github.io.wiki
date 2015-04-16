@@ -60,6 +60,12 @@ Test set: org.soitoolkit.tools.generator.SchemaComponentGeneratorTest
 Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 sec - in org.soitoolkit.tools.generator.SchemaComponentGeneratorTest
 ~~~
 
+## TODO
+
+1 Uppdatera surefire pluginen i den genererade koden
+1 tipsa om at kika efter target foldrar
+1 kör om de tester manuellt som falerat enligt log i target (txt-fil > 500 bytes) alt kör om heal det projektet
+
 # Performing a release
 
 For details see [soi-toolkit v1 Release Handling](https://code.google.com/p/soi-toolkit/wiki/DG_ReleaseHandling).
