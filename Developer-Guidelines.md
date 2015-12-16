@@ -62,6 +62,11 @@ Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 sec - in org.s
 
 ## Handling failing tests
 
+**Note:** [#400](https://github.com/soi-toolkit/soi-toolkit-mule/issues/400) (Since: 2.0.0-M6) introduced new system properties useful for test suite debugging:
+* -Dsoitoolkit.test.override.dispose_context_per_class=false
+* -Dsoitoolkit.test.sleep.ms.before_test=1000
+
+
 If some tests fails you can go to the generated projects and look for an existing `target` folder (target folders are removed after a successful build to preserve disk space). Look into the `surefire-reports` folder for `txt`-files that have a size over 400 bytes, they typically contain output from a failing test. E.g.:
 
 ![failing-gen-test](https://raw.githubusercontent.com/soi-toolkit/soi-toolkit.github.io/master/dev-guide/gen-tests/failing-gen-test.png)
